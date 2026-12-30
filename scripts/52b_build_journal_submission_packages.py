@@ -440,7 +440,7 @@ FULL_DECLARATIONS = [
      "GSE237183, GSE16011, GSE4412, GSE7696, GSE121810), cBioPortal/PDC (gbm_cptac_2021, difg_glass_2019), UCSC Xena "
      "(TCGA-GBMLGG), and Zenodo (Karimi et al., record 7884599). Processed patient-level 7-color TMA multiplex "
      "immunofluorescence tables, leave-C1QB-out neighborhood outputs, spatial null model Z-scores, and unified cross-scale "
-     "audit tables are provided in Supplementary Tables S1–S8 and interactively via GlioNexus (https://glionexus.me/). "
+     "audit tables are provided in Supplementary Tables S1–S8 and on GitHub (https://github.com/fangzheng231/glioma-c1qb-spatial-myeloid). "
      "Raw whole-slide OME-TIFF images and in-house iTRAQ raw spectra are available from the corresponding author upon "
      "reasonable academic request."),
     ("Code availability: ",
@@ -740,7 +740,7 @@ Key conceptual and methodological advances of broad interest to Nature Communica
 2. Circularity-controlled neighborhood validation and spatial null modeling: Strict leave-C1QB-out, leave-self-out 35-um neighborhood clustering confirms elevated centroid-associated C1QB intensity inside macrophage niches (+22.9%, P = 6.82e-06), while abundance-matched random-labelling null models (200 permutations/core) separate non-random spatial aggregation (median Z = +6.32, P = 2.79e-09) from grade-dependent abundance expansion (standardized Z across grades KW P = 0.563).
 3. Scale-dependent complement versus scavenger coupling to mesenchymal remodeling: Dependent-correlation contrasts across seven cohorts reveal positive complement-over-CD163/SPP1 coupling locally in Visium versus scavenger-dominant coupling across bulk and longitudinal recurrence.
 
-All harmonized datasets are openly accessible via GlioNexus (https://glionexus.me/), and all analysis scripts and processed audit tables are publicly available on GitHub (https://github.com/fangzheng231/glioma-c1qb-spatial-myeloid). All authors approve this submission and declare no competing interests.
+All analysis scripts and processed audit tables are publicly available on GitHub (https://github.com/fangzheng231/glioma-c1qb-spatial-myeloid). All authors approve this submission and declare no competing interests.
 
 Sincerely,
 Xianquan Zhan, Ph.D., M.D. (Corresponding Author)
