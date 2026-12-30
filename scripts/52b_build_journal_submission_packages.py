@@ -193,11 +193,12 @@ MAIN_FIG_SPECS = [
      "ndGBM (n = 41,010 cells), and rGBM (n = 5,011 cells) malignant cells versus diploid non-malignant reference (dashed line, "
      "−0.024; two-sided Wilcoxon rank-sum P < 2.2 × 10^-16); box plots show median, IQR, and 1.5 × IQR whiskers. "
      "(B) Neftel 2D butterfly plot of 53,169 CNV-validated malignant cells displaying relative meta-module scores across MES-like "
-     "(30.2%), AC-like (26.0%), NPC-like (16.3%), and OPC-like (15.4%) cellular states with kernel density contours. "
+     "(30.2%), AC-like (26.0%), NPC-like (16.3%), and OPC-like (15.4%) cellular states with kernel density contours; the "
+     "remaining 12.0% of malignant cells exhibited hybrid transcriptional states. "
      "(C) Alluvial stacked bar chart of malignant cellular state proportions across LGG, ndGBM, and rGBM stages. "
      "(D) Donor-level scatter plot showing coupling between C1QB+ TAM proportion among myeloid cells and mean MES2 "
-     "hypoxic-mesenchymal score across n = 23 independent tumors (two-sided Spearman r = 0.66, P = 0.0006); line and shaded band "
-     "show linear fit and 95% CI, colored by disease stage. "
+     "hypoxic-mesenchymal score across n = 23 independent tumors (two-sided Spearman r = 0.658, P = 0.00064; BH-FDR = 0.0032 "
+     "across the five Neftel states); line and shaded band show linear fit and 95% CI, colored by disease stage. "
      "(E) LIANA consensus ligand–receptor (L–R) interaction count matrix (consensus P < 0.05) across sender (rows) and receiver "
      "(columns) cell types in the glioma microenvironment. "
      "(F) Dot plot of top outgoing LIANA L–R pairs from C1QB+ TAMs to target cell types (dot color: −log10 magnitude rank), "
@@ -238,10 +239,12 @@ MAIN_FIG_SPECS = [
      "C1QB+ TAM score and immune/mesenchymal signatures in anti-PD-1-treated recurrent GBM (GSE121810, n = 29; HAVCR2 ρ = 0.816, "
      "CD74-excluded MHC-II ρ = 0.554, PD-L2 ρ = 0.546, MES1 ρ = 0.455, HAVCR2-excluded T-exhaustion ρ = 0.046; two-sided *P < 0.05, "
      "**P < 0.01, ***P < 0.001, ns not significant). "
-     "(C) Multi-cohort Cox proportional hazards forest plot (HR per 1-SD C1QB+ TAM score with 95% CIs) across TCGA-GBMLGG "
-     "(n = 664), TCGA-GBM WHO IV (n = 153), Freije GSE4412 (HGG III–IV, n = 85 profiles; HR = 1.30, P = 0.058), Murat GSE7696 "
-     "(n = 80), CPTAC-GBM proteomics (n = 96), and fixed-effects inverse-variance meta-analysis of pure WHO IV GBM (n = 329; "
-     "HR = 1.06, P = 0.320); dashed line indicates HR = 1.0. "
+     "(C) Multi-cohort Cox proportional hazards forest plot across TCGA-GBMLGG (n = 664, 246 events), TCGA-GBM WHO IV (n = 153, "
+     "121 events), deduplicated Freije GSE4412 (HGG III–IV, n = 74 unique primary patients, 48 events; HR = 1.36, 95% CI "
+     "1.02–1.83, P = 0.038), Murat GSE7696 (n = 80, 65 events), CPTAC-GBM proteomics (n = 96, 62 events), and fixed-effects "
+     "inverse-variance meta-analysis of pure WHO IV GBM (n = 329, 248 events; HR = 1.06, 95% CI 0.94–1.20, P = 0.320); dashed "
+     "line indicates HR = 1.0. Hazard ratios were estimated using univariable Cox proportional hazards models per 1-SD increase "
+     "in the C1QB+ TAM signature; multivariable Cox regression results for TCGA-GBMLGG are presented in Supplementary Fig. S8F. "
      "(D) Unified cross-scale dependent-correlation contrast forest plot (Δr = r[Complement, MES] − r[CD163/SPP1, MES]; points "
      "and horizontal error bars show point estimates and 95% CIs) across seven strata (Visium All 11 [n = 11], Visium IDH-wt GBM "
      "[n = 5], Visium IDH-mut [n = 6], TCGA-GBM bulk [n = 121], CPTAC-GBM proteomics [n = 99], GLASS longitudinal [n = 39], and "
@@ -551,17 +554,18 @@ from PIL import Image as PILImage
 
 def embed_figure_section(doc, heading, specs, folder):
     doc.add_page_break()
-    add_h(doc, heading, size=12, before=0, after=6)
+    hp = add_h(doc, heading, size=12, before=0, after=4)
+    hp.paragraph_format.keep_with_next = True
     n_ok = 0
     for idx, (fn, cap) in enumerate(specs):
         fp = os.path.join(folder, fn)
         if not os.path.exists(fp):
             raise FileNotFoundError(f"Missing figure file: {fp}")
-        # Enforce BOTH max width (6.45 in) and max height (7.15 in on Letter page) so NO figure ever truncates!
+        # Enforce BOTH max width (6.45 in) and max height (6.35 in for Fig 1 with heading, 7.15 in otherwise)
         with PILImage.open(fp) as im:
             w_px, h_px = im.size
         max_w = 6.45
-        max_h = 6.75 if idx == 0 else 7.15
+        max_h = 6.35 if idx == 0 else 7.15
         aspect = h_px / float(w_px)
         w_in = max_w
         if w_in * aspect > max_h:

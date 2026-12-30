@@ -344,8 +344,9 @@ prog_order = ["C1Q_3g", "Comp_4g", "MP3", "TAM_7"]
 prog_labels = {"C1Q_3g": "C1Q 3-gene", "Comp_4g": "Complement 4-gene", "MP3": "MP3 Program", "TAM_7": "TAM-7 (no CD163/SPP1)"}
 prog_colors = {"C1Q_3g": "#1F77B4", "Comp_4g": "#D62728", "MP3": "#2CA02C", "TAM_7": "#9467BD"}
 
-fig8_r2 = plt.figure(figsize=(14.0, 5.4), dpi=300, facecolor="white")
-gs8_2 = gridspec.GridSpec(1, 2, wspace=0.22, left=0.16, right=0.98, top=0.84, bottom=0.16)
+fig8_r2 = plt.figure(figsize=(14.0, 5.7), dpi=300, facecolor="white")
+gs8_2 = gridspec.GridSpec(1, 2, wspace=0.22, left=0.16, right=0.98, top=0.86, bottom=0.22)
+legend_handles, legend_labels = None, None
 for panel_idx, (scav_ref, panel_letter, ptitle) in enumerate([
     ("CD163_SPP1",   "D", "Complement vs. CD163/SPP1"),
     ("Curated_Scav", "E", "Complement vs. Curated Scavenger"),
@@ -381,7 +382,10 @@ for panel_idx, (scav_ref, panel_letter, ptitle) in enumerate([
     sns.despine(ax=ax)
     ax.text(-0.08 if panel_idx == 1 else -0.34, 1.10, panel_letter, transform=ax.transAxes, fontsize=15, fontweight="bold", color="black", va="top")
     if panel_idx == 0:
-        ax.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=7.8, ncol=1)
+        legend_handles, legend_labels = ax.get_legend_handles_labels()
+
+fig8_r2.legend(legend_handles, legend_labels, loc="lower center", bbox_to_anchor=(0.57, 0.015),
+               frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=8.4, ncol=4)
 
 tmp_f8r2 = os.path.join(V14_FIG, "_tmp_f8r2.png")
 fig8_r2.savefig(tmp_f8r2, dpi=300); plt.close(fig8_r2)
@@ -390,4 +394,28 @@ im8_new = vstack_images(Image.open(tmp_f8r1).convert("RGB"), Image.open(tmp_f8r2
 save_png_and_pdf(im8_new, os.path.join(V14_FIG, "Fig8_Nature_Mega"))
 save_png_and_pdf(im8_new, os.path.join(MAIN_OUT, "Fig8_Nature_Mega"))
 os.remove(tmp_f8r1); os.remove(tmp_f8r2)
-print("Built ground-truth-synced Fig 8 (A-E):", im8_new.size)
+print("Built ground-truth-synced Fig 8 (A-E, Freije n=74, external D-E legend):", im8_new.size)
+
+# ==============================================================================
+# 4. PATCH FIG 1A TEXT: "659,784 segmented IBA1+ cells" -> "659,784 IBA1+ detections"
+# ==============================================================================
+im1_path = os.path.join(MAIN_OUT, "Fig1_Nature_Mega.png")
+im1 = Image.open(im1_path).convert("RGB")
+bg_col = im1.getpixel((1450, 465))
+draw1 = ImageDraw.Draw(im1)
+# Cover exact line "659,784 segmented IBA1+ cells" inside the mint box (x=1440..1765, y=428..458)
+draw1.rectangle([1445, 428, 1770, 458], fill=bg_col)
+# Load Times New Roman Bold to match surrounding workflow typography
+font_f1 = None
+for fp in [r"C:\Windows\Fonts\timesbd.ttf", r"C:\Windows\Fonts\georgiab.ttf", r"C:\Windows\Fonts\arialbd.ttf"]:
+    if os.path.exists(fp):
+        font_f1 = ImageFont.truetype(fp, 21)
+        break
+txt_new = "659,784 IBA1+ detections"
+bbox = draw1.textbbox((0, 0), txt_new, font=font_f1)
+tw = bbox[2] - bbox[0]
+cx = 1605
+draw1.text((cx - tw // 2, 431), txt_new, fill=(36, 52, 66), font=font_f1)
+save_png_and_pdf(im1, os.path.join(V14_FIG, "Fig1_Nature_Mega"))
+save_png_and_pdf(im1, os.path.join(MAIN_OUT, "Fig1_Nature_Mega"))
+print("Patched Fig 1A text -> '659,784 IBA1+ detections'")
