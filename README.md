@@ -1,8 +1,8 @@
-# Spatial Organization of C1QB-Positive Myeloid States and Their Association with Mesenchymal Remodeling in Glioma
+# Spatial organization and phenotypic remodeling of C1QB-positive myeloid cells across human glioma grades
 
 Reproducibility code, processed single-cell/spatial audit tables, and figure-generation scripts accompanying the manuscript:
 
-> **Spatial Organization of C1QB-Positive Myeloid States and Their Association with Mesenchymal Remodeling in Glioma**  
+> **Spatial organization and phenotypic remodeling of C1QB-positive myeloid cells across human glioma grades**  
 > Zhiwei Fang, Na Li, Yong Zhang, Abdullahi Abubakar, Wei Yang, Bashir Ahmad Aliyu, and Xianquan Zhan*  
 > Medical Science and Technology Innovation Center, Shandong First Medical University & Shandong Academy of Medical Sciences, Jinan, Shandong, China  
 

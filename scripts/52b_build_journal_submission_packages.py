@@ -53,7 +53,7 @@ P = [p.text.strip() for p in v16_doc.paragraphs if p.text.strip()]
 TITLE   = P[0]
 AUTHORS = P[1]
 AFFIL   = P[2]
-RUNNING_TITLE = "Spatial Organization of C1QB+ Myeloid States in Glioma"
+RUNNING_TITLE = "Spatial remodeling of C1QB+ myeloid cells in glioma"
 KEYWORDS = "glioma; glioblastoma; C1QB; tumor-associated macrophages; multiplex immunofluorescence; spatial transcriptomics; mesenchymal remodeling; cellular neighborhoods"
 
 def extract_section(start_h, end_h):
