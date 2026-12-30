@@ -63,6 +63,23 @@ add_p            = ns["add_p"]
 write_block      = ns["write_block"]
 embed_figure_section = ns["embed_figure_section"]
 
+BMC_ABBREVIATIONS = (
+    "AC: Astrocyte-like; APC: Antigen-presenting cell; BH-FDR: Benjamini–Hochberg false discovery rate; "
+    "BMDM: Bone marrow-derived macrophage; CI: Confidence interval; CN: Cellular neighborhood; "
+    "CNV: Copy-number variation; CPTAC: Clinical Proteomic Tumor Analysis Consortium; DEP: Differentially expressed protein; "
+    "GAM: Generalized additive model; GBM: Glioblastoma; GC: Glucocorticoid; GLASS: Glioma Longitudinal Analysis Consortium; "
+    "HGG: High-grade glioma; HR: Hazard ratio; IDH: Isocitrate dehydrogenase; IMC: Imaging mass cytometry; "
+    "IQR: Interquartile range; iTRAQ: Isobaric tags for relative and absolute quantitation; KW: Kruskal–Wallis; "
+    "LAP: Least-action path; LGG: Lower-grade glioma; L–R: Ligand–receptor; MDSC: Myeloid-derived suppressor cell; "
+    "MES: Mesenchymal; MG: Microglia; mIF: Multiplex immunofluorescence; MP: Myeloid program; ndGBM: Newly diagnosed glioblastoma; "
+    "NMF: Non-negative matrix factorization; NPC: Neural progenitor cell-like; OLS: Ordinary least squares; "
+    "OPC: Oligodendrocyte progenitor cell-like; OS: Overall survival; RCTD: Robust cell type decomposition; "
+    "rGBM: Recurrent glioblastoma; scRNA-seq: Single-cell RNA sequencing; ST: Spatial transcriptomics; "
+    "TAM: Tumor-associated macrophage; TCGA: The Cancer Genome Atlas; TF: Transcription factor; TMA: Tissue microarray; "
+    "TME: Tumor microenvironment; ULM: Univariate linear model; UMAP: Uniform manifold approximation and projection; "
+    "VIF: Variance inflation factor; WHO: World Health Organization."
+)
+
 # BMC-specific Declarations (adds mandatory "Consent for publication" & BMC headings)
 BMC_DECLARATIONS = [
     ("Ethics approval and consent to participate: ", FULL_DECLARATIONS[0][1]),
@@ -122,6 +139,8 @@ add_h(d_anc, "Discussion", size=12)
 for p in DISC_PARAS: add_p(d_anc, p)
 add_h(d_anc, "Conclusions", size=12)
 for p in CONC_PARAS: add_p(d_anc, p)
+add_h(d_anc, "List of abbreviations", size=12)
+add_p(d_anc, BMC_ABBREVIATIONS, size=10.5, after=6, line_spacing=1.15)
 add_h(d_anc, "Declarations", size=12)
 for pref, txt in BMC_DECLARATIONS: add_p(d_anc, txt, bold_prefix=pref, size=10.5, after=4, line_spacing=1.15)
 add_h(d_anc, "References", size=12)
@@ -184,6 +203,8 @@ add_h(d_jni, "Discussion", size=12)
 for p in DISC_PARAS: add_p(d_jni, p)
 add_h(d_jni, "Conclusions", size=12)
 for p in CONC_PARAS: add_p(d_jni, p)
+add_h(d_jni, "List of abbreviations", size=12)
+add_p(d_jni, BMC_ABBREVIATIONS, size=10.5, after=6, line_spacing=1.15)
 add_h(d_jni, "Declarations", size=12)
 for pref, txt in BMC_DECLARATIONS: add_p(d_jni, txt, bold_prefix=pref, size=10.5, after=4, line_spacing=1.15)
 add_h(d_jni, "References", size=12)
