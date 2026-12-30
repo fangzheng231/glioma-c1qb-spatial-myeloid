@@ -1,0 +1,7 @@
+Block,R2,Unique_Delta_R2
+Full Model (All Predictors),0.6983961364354722,0.6983961364354722
+Tumor-Intrinsic + MES1 + Hypoxia (Joint),0.691701788793364,0.6337980150957695
+MES1 Malignant State (Unique),,0.29547987500879813
+WHO Grade + IDH/1p19q (Unique),,0.09074007366260273
+Hypoxia Program (Unique),,0.017050512536502693
+Glucocorticoid / Dex Proxy (Unique),0.06459812133970266,0.004546549940402267

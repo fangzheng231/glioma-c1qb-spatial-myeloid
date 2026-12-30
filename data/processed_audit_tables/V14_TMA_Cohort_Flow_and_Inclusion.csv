@@ -1,0 +1,10 @@
+Analysis_Step,n_Cores,n_Patients,n_Excluded_from_Prior_or_72,Exact_Inclusion_Exclusion_Criterion
+1. Initial TMA slide cores,81,—,0,Full 7-color glioma TMA array (Positions 1–81)
+2. Graded TMA summary table,75,72,6,Excluded 6 cores without WHO grade (merged 3 duplicate pairs -> 72 unique patients)
+3. Whole-core OME-TIFF spatial imaging,74,72,1,1 redundant duplicate core absent from OME-TIFF export; all 72 unique patients retained (2 duplicate pairs merged)
+4. Centroid-based single-cell spatial atlas,74,72,0,"All 72 graded patients (659,784 IBA1+ centroid detections; median 8,325/patient)"
+5. Abundance-matched spatial null model,68,66,6,Excluded 6 patients with <10 CD14+CD68+C1QB+ TAM detections (insufficient for 40-um island permutation)
+6. 0–150 um pair enrichment (PCF),66,64,8,Excluded 8 patients with <25 TAMs or <25 TMEM119+ microglia detections
+7. CN1 boundary decay shell (0–250 um),53,51,21,Excluded 21 patients with <50 CN1 cells or <50 non-CN1 cells for radial shell estimation
+8. Leave-C1QB-out CN1 vs CN2 paired test,49,47,25,Excluded 25 patients lacking >=10 cells in both CN1_noC1QB and CN2_noC1QB on the same patient tissue
+9. Original full-marker CN1 vs CN2 sensitivity,48,46,26,Excluded 26 patients lacking >=10 cells in both full-marker CN1 and CN2 niches

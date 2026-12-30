@@ -1,0 +1,57 @@
+Cohort,Scav_Ref,Comp_Prog,n,r_Comp,r_Scav,Delta_r,CI95_lo,CI95_hi,P_value,Method,BH_FDR
+Visium_All_11,CD163_SPP1,C1Q_3g,11,0.1734,0.1266,0.0468,-0.0694,0.1416,0.4189453125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4189453125
+Visium_IDHwt_GBM_5,CD163_SPP1,C1Q_3g,5,0.1597,0.094,0.0657,-0.0591,0.1915,0.375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4375
+Visium_IDHmut_6,CD163_SPP1,C1Q_3g,6,0.1848,0.1539,0.031,-0.1525,0.1627,0.71875,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.71875
+GLASS_39_3cov,CD163_SPP1,C1Q_3g,39,-0.0189,0.5729,-0.5917,-0.928,-0.2147,0.0025341807453195353,Steiger dependent-r Z-test & Zou 95% CI (r23=0.15),0.006453597409847808
+TCGA_GBM_121,CD163_SPP1,C1Q_3g,121,0.2057,0.6178,-0.412,-0.6078,-0.2145,4.638232221724383e-05,Steiger dependent-r Z-test & Zou 95% CI (r23=0.15),9.276464443448766e-05
+CPTAC_GBM_99,CD163_SPP1,C1Q_3g,99,0.1497,0.4009,-0.2512,-0.4874,-0.0075,0.0439877275444397,Steiger dependent-r Z-test & Zou 95% CI (r23=0.15),0.05865030339258626
+scRNA_Donor_23_MES2,CD163_SPP1,C1Q_3g,23,0.391,0.6697,-0.2787,-0.7278,0.1511,0.20581734900144344,Steiger dependent-r Z-test & Zou 95% CI (r23=0.15),0.20581734900144344
+Visium_All_11,Curated_Scav,C1Q_3g,11,0.1734,0.3418,-0.1684,-0.2297,-0.1133,0.0009765625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.00390625
+Visium_IDHwt_GBM_5,Curated_Scav,C1Q_3g,5,0.1597,0.3025,-0.1428,-0.2312,-0.0594,0.0625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.16666666666666666
+Visium_IDHmut_6,Curated_Scav,C1Q_3g,6,0.1848,0.3746,-0.1898,-0.2634,-0.1282,0.03125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.0625
+GLASS_39_3cov,Curated_Scav,C1Q_3g,39,-0.0189,0.5898,-0.6087,-0.9344,-0.2459,0.0012678276561490013,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.0025356553122980025
+TCGA_GBM_121,Curated_Scav,C1Q_3g,121,0.2057,0.4524,-0.2466,-0.4505,-0.0388,0.020374504929025348,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.040749009858050696
+CPTAC_GBM_99,Curated_Scav,C1Q_3g,99,0.1497,0.2845,-0.1348,-0.3732,0.1084,0.2790255664056879,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.3720340885409172
+scRNA_Donor_23_MES2,Curated_Scav,C1Q_3g,23,0.391,0.4366,-0.0456,-0.5212,0.4318,0.8532884420699677,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.8532884420699677
+Visium_All_11,CD163_SPP1,Comp_4g,11,0.1928,0.1266,0.0662,-0.0651,0.1739,0.3154296875,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4189453125
+Visium_IDHwt_GBM_5,CD163_SPP1,Comp_4g,5,0.1748,0.094,0.0809,-0.0654,0.2209,0.4375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4375
+Visium_IDHmut_6,CD163_SPP1,Comp_4g,6,0.2078,0.1539,0.054,-0.1458,0.2009,0.65625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.71875
+GLASS_39_3cov,CD163_SPP1,Comp_4g,39,0.0397,0.5729,-0.5332,-0.8232,-0.1293,0.011,"Patient-level paired bootstrap (2,000x, partial Spearman)",0.014666666666666666
+TCGA_GBM_121,CD163_SPP1,Comp_4g,121,0.2728,0.6178,-0.345,-0.5348,-0.1561,0.00034842552479131606,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.00041993795177018594
+CPTAC_GBM_99,CD163_SPP1,Comp_4g,99,0.1825,0.4009,-0.2184,-0.4481,0.0171,0.06983000129274554,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.06983000129274554
+scRNA_Donor_23_MES2,CD163_SPP1,Comp_4g,23,0.1056,0.6697,-0.5641,-0.9979,-0.1053,0.01726580183531609,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.02302106911375479
+Visium_All_11,Curated_Scav,Comp_4g,11,0.1928,0.3418,-0.149,-0.2256,-0.0809,0.00390625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.005208333333333333
+Visium_IDHwt_GBM_5,Curated_Scav,Comp_4g,5,0.1748,0.3025,-0.1277,-0.2369,-0.0241,0.25,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.25
+Visium_IDHmut_6,Curated_Scav,Comp_4g,6,0.2078,0.3746,-0.1668,-0.2586,-0.095,0.03125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.0625
+GLASS_39_3cov,Curated_Scav,Comp_4g,39,0.0397,0.5898,-0.5502,-0.8748,-0.1994,0.00245658953024141,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.003275452706988547
+TCGA_GBM_121,Curated_Scav,Comp_4g,121,0.2728,0.4524,-0.1796,-0.3765,0.019,0.07697599316904638,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.08381250446364391
+CPTAC_GBM_99,Curated_Scav,Comp_4g,99,0.1825,0.2845,-0.1019,-0.333,0.1324,0.3959413404093427,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.3959413404093427
+scRNA_Donor_23_MES2,Curated_Scav,Comp_4g,23,0.1056,0.4366,-0.331,-0.7855,0.1646,0.1964198410095671,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.2618931213460895
+Visium_All_11,CD163_SPP1,MP3,11,0.2962,0.1266,0.1696,0.0586,0.2719,0.0146484375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.05859375
+Visium_IDHwt_GBM_5,CD163_SPP1,MP3,5,0.1977,0.094,0.1038,-0.0248,0.2378,0.25,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4375
+Visium_IDHmut_6,CD163_SPP1,MP3,6,0.3782,0.1539,0.2244,0.0642,0.3559,0.0625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.25
+GLASS_39_3cov,CD163_SPP1,MP3,39,0.033,0.5729,-0.5399,-0.8656,-0.1859,0.003226798704923904,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.006453597409847808
+TCGA_GBM_121,CD163_SPP1,MP3,121,0.289,0.6178,-0.3288,-0.5135,-0.1462,0.00041993795177018594,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.00041993795177018594
+CPTAC_GBM_99,CD163_SPP1,MP3,99,0.1216,0.4009,-0.2793,-0.5016,-0.0492,0.017851076995934575,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.03570215399186915
+scRNA_Donor_23_MES2,CD163_SPP1,MP3,23,0.0815,0.6697,-0.5883,-1.0094,-0.1414,0.01091802775076574,Steiger dependent-r Z-test & Zou 95% CI (r23=0.25),0.02183605550153148
+Visium_All_11,Curated_Scav,MP3,11,0.2962,0.3418,-0.0456,-0.1097,0.0082,0.17578125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.17578125
+Visium_IDHwt_GBM_5,Curated_Scav,MP3,5,0.1977,0.3025,-0.1048,-0.2086,-0.0181,0.125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.16666666666666666
+Visium_IDHmut_6,Curated_Scav,MP3,6,0.3782,0.3746,0.0036,-0.0464,0.0488,0.9375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.9375
+GLASS_39_3cov,Curated_Scav,MP3,39,0.033,0.5898,-0.5569,-0.863,-0.2293,0.0010367028573889925,Steiger dependent-r Z-test & Zou 95% CI (r23=0.35),0.0025356553122980025
+TCGA_GBM_121,Curated_Scav,MP3,121,0.289,0.4524,-0.1634,-0.3476,0.0214,0.08381250446364391,Steiger dependent-r Z-test & Zou 95% CI (r23=0.35),0.08381250446364391
+CPTAC_GBM_99,Curated_Scav,MP3,99,0.1216,0.2845,-0.1629,-0.3781,0.0576,0.14891920844849707,Steiger dependent-r Z-test & Zou 95% CI (r23=0.35),0.29783841689699414
+scRNA_Donor_23_MES2,Curated_Scav,MP3,23,0.0815,0.4366,-0.3551,-0.7786,0.1082,0.1385607235398303,Steiger dependent-r Z-test & Zou 95% CI (r23=0.35),0.2618931213460895
+Visium_All_11,CD163_SPP1,TAM_7,11,0.2147,0.1266,0.088,-0.0627,0.2095,0.255859375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4189453125
+Visium_IDHwt_GBM_5,CD163_SPP1,TAM_7,5,0.158,0.094,0.064,-0.0517,0.2054,0.4375,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.4375
+Visium_IDHmut_6,CD163_SPP1,TAM_7,6,0.2619,0.1539,0.108,-0.1458,0.2779,0.46875,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.71875
+GLASS_39_3cov,CD163_SPP1,TAM_7,39,0.2578,0.5729,-0.3151,-0.7662,0.2081,0.237,"Patient-level paired bootstrap (2,000x, partial Spearman)",0.237
+TCGA_GBM_121,CD163_SPP1,TAM_7,121,-0.0706,0.6178,-0.6884,-0.87,-0.4936,2.896072933980318e-11,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),1.1584291735921271e-10
+CPTAC_GBM_99,CD163_SPP1,TAM_7,99,-0.023,0.4009,-0.4239,-0.6471,-0.185,0.0006006841736136149,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.0024027366944544596
+scRNA_Donor_23_MES2,CD163_SPP1,TAM_7,23,-0.2096,0.6697,-0.8794,-1.2405,-0.415,0.0003708981548908247,Steiger dependent-r Z-test & Zou 95% CI (r23=0.20),0.0014835926195632988
+Visium_All_11,Curated_Scav,TAM_7,11,0.2147,0.3418,-0.1272,-0.2148,-0.0542,0.00390625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.005208333333333333
+Visium_IDHwt_GBM_5,Curated_Scav,TAM_7,5,0.158,0.3025,-0.1445,-0.2257,-0.0631,0.125,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.16666666666666666
+Visium_IDHmut_6,Curated_Scav,TAM_7,6,0.2619,0.3746,-0.1128,-0.2559,-0.0195,0.0625,"Patient-level paired bootstrap (5,000x) & exact sign-flip",0.08333333333333333
+GLASS_39_3cov,Curated_Scav,TAM_7,39,0.2578,0.5898,-0.3321,-0.6602,-0.0051,0.04798681932876415,Steiger dependent-r Z-test & Zou 95% CI (r23=0.30),0.04798681932876415
+TCGA_GBM_121,Curated_Scav,TAM_7,121,-0.0706,0.4524,-0.523,-0.7062,-0.3261,4.0570501963476324e-07,Steiger dependent-r Z-test & Zou 95% CI (r23=0.30),1.622820078539053e-06
+CPTAC_GBM_99,Curated_Scav,TAM_7,99,-0.023,0.2845,-0.3075,-0.5258,-0.077,0.009355012658168384,Steiger dependent-r Z-test & Zou 95% CI (r23=0.30),0.037420050632673535
+scRNA_Donor_23_MES2,Curated_Scav,TAM_7,23,-0.2096,0.4366,-0.6462,-1.0237,-0.1631,0.010393920703774177,Steiger dependent-r Z-test & Zou 95% CI (r23=0.30),0.04157568281509671

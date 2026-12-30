@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.ome.tiff
+*.tif
+*.h5ad
+*.rds
+*.RData
+*.zip
+.DS_Store
+Thumbs.db

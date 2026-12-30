@@ -1,0 +1,7 @@
+Cohort,Metric,HR,CI_lo,CI_hi,p,Group
+TCGA-GBMLGG (n = 664),"Z(CD163,SPP1) - Z(C1Q)",1.507,1.325,1.714,4.17e-10,Polarity
+TCGA-GBM WHO IV (n = 153),"Z(CD163,SPP1) - Z(C1Q)",1.168,0.984,1.386,0.0764,Polarity
+CPTAC-GBM Prot (n = 96),"Z(CD163,SPP1) - Z(C1Q)",1.405,1.061,1.861,0.0176,Polarity
+Pooled Pure GBM (n = 249),"Z(CD163,SPP1) - Z(C1Q)",1.228,1.061,1.421,0.006,Pooled_Pol
+Pooled Pure GBM (n = 249),Z(SPP1) - Z(C1QC),1.202,1.019,1.418,0.0294,Pooled_Pol
+Pooled Pure GBM (n = 329),Absolute C1QB+ TAM (Ref),1.06,0.94,1.2,0.32,Ref_Abs
