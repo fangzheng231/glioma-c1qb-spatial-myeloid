@@ -134,7 +134,7 @@ MAIN_FIG_SPECS = [
      "(G) Overall C1QB+IBA1+/IBA1+ coverage across WHO grades I–IV (KW P = 0.9725; ρ = +0.01, P = 0.9447). "
      "In (B)–(G), points represent individual patients, shaded regions show kernel density distributions, center horizontal lines "
      "indicate medians, box limits indicate interquartile ranges (IQR; 25th–75th percentiles), and whiskers extend to 1.5 × IQR. "
-     "Source data are provided in Supplementary Table S6."),
+     "Source data are provided in Supplementary Tables S8Q and S8R2."),
     ("Fig4_Nature_Mega.png",
      "Figure 4. Spatial organization, leave-C1QB-out validation, and abundance-matched null modeling of C1QB-positive "
      "macrophage neighborhoods across 72 gliomas (659,784 IBA1-positive detections). "
@@ -161,7 +161,7 @@ MAIN_FIG_SPECS = [
      "(median 19.5 to 298.0 cells; KW P = 0.0074; ρ = +0.38, P = 9.9 × 10^-4; tissue-area-adjusted HC3 OLS Grade P = 4.22 × 10^-7; "
      "observed/null ratio 2.23×–3.14×). "
      "Box/violin conventions in (B), (C), (E)–(G) follow Fig. 3 (median, IQR, 1.5 × IQR whiskers). Source data are provided in "
-     "Supplementary Table S6."),
+     "Supplementary Tables S8N, S8O, S8Q, and S8T."),
     ("Fig5_Nature_Mega.png",
      "Figure 5. Consensus NMF myeloid programs (K = 8), glucocorticoid confounding control, and cross-cohort decomposition. "
      "(A) Consensus non-negative matrix factorization (cNMF) rank selection across K = 6–10 showing mean best-match cross-seed "
@@ -176,17 +176,17 @@ MAIN_FIG_SPECS = [
      "LGG, ndGBM, and rGBM tumors (two-sided Spearman r = 0.17, P = 0.392). "
      "(F) Incremental variance explained (ΔR^2, %) in TCGA-GBMLGG (n = 628; full model R^2 = 69.3%; glucocorticoid proxy "
      "ΔR^2 = 0.5%, VIF = 1.114). "
-     "(G) Five-cohort pan-myeloid-adjusted Spearman correlation heatmap comparing 11 complement, scavenger, and NMF signatures "
+     "(G) Five-cohort pan-myeloid-adjusted Spearman correlation heatmap comparing 12 complement, scavenger, and NMF signatures "
      "with MES1 across TCGA-GBM (n = 121), CPTAC proteomics (n = 99), scRNA pseudobulk (n = 23, MES2), Visium ST (n = 11 "
      "patients), and GLASS longitudinal Δ (n = 39, 3-covariate adjusted). "
      "(H) Nested OLS incremental ΔR^2 (%) for explaining MES1 when adding C1QB, Complement 4-gene, or MP3 (NMF) on top of "
      "PanMyeloid + CD163 + SPP1 in TCGA-GBM WHO IV (n = 121, red) and TCGA-GBMLGG (n = 628, blue); two-sided F-test P values "
      "shown above bars. "
      "(I) Overlap-excluded Spearman correlations (removing all shared genes) aligning myeloid signatures against Miller et al. "
-     "curated complement and scavenger references across single-cell and donor-level (n = 32) analyses. "
+     "curated complement and scavenger references across single-cell and sample-level (n = 32 scRNA tissue samples from 27 donors) analyses. "
      "(J) Myeloid share (%) of total intratumoral HAVCR2 expression (raw UMI and log1p share) across normal brain, LGG, primary "
      "GBM, recurrent GBM, and combined GBM (96.5% raw UMI in GBM vs. 2.2% in T/NK cells). Significance in (G): *P < 0.05, "
-     "**P < 0.01, ***P < 0.001 (two-sided). Source data are provided in Supplementary Tables S4–S5."),
+     "**P < 0.01, ***P < 0.001 (two-sided). Source data are provided in Supplementary Tables S2–S4."),
     ("Fig6_Nature_Mega.png",
      "Figure 6. Myeloid transcriptional programs associate with mesenchymal malignant states and candidate cell–cell interactions. "
      "(A) Chr7 gain minus Chr10 loss inferred copy-number variation (CNV) score distributions across LGG (n = 7,148 cells), "
@@ -219,34 +219,29 @@ MAIN_FIG_SPECS = [
      "(F) MISTy multi-view spatial modeling showing cross-validated R^2 (mean ± s.d. across sections) for Intra (0 μm), "
      "Intra+Juxta (<= 130 μm), and Intra+Juxta+Para (<= 450 μm) views (top) and mean multi-view random-forest predictor "
      "importance (bottom). "
-     "(G) Paired Core/Necrotic versus Infiltrative Edge comparison of C1QB expression and RCTD myeloid weights across four "
-     "matched Zurich GBM patients (8 sections; two-sided paired Wilcoxon P values shown). "
-     "(H) Spatial ligand–receptor (L–R) activity dot plot comparing Infiltrative Edge versus Core/Necrotic regions (dot size: "
-     "spatial L–R score; color: C1QB+ niche enrichment). "
-     "(I) SpaTrack border-to-core spatial pseudotime trajectories across three representative Visium sections (zh881t1, zh916t1, "
-     "zh1007nec) showing vector fields, least-action paths (LAP), C1QB+ TAM spatial distributions, and GAM expression trajectories. "
-     "(J) Heatmap of Z-scored GAM gene expression along the border-to-core LAP spatial pseudotime (zh881t1), illustrating "
-     "sequential transitions from border/homeostatic genes through C1QA/B/C to hypoxic/scavenger (SPP1, VEGFA, CD163) genes. "
-     "(K) External Karimi et al. primary IDH-wildtype GBM imaging mass cytometry (IMC; n = 106 patients, 616,561 segmented cells) "
+     "(G) External Karimi et al. primary IDH-wildtype GBM imaging mass cytometry (IMC; n = 106 patients, 616,561 segmented cells) "
      "showing full-core (scale bars, 200 μm) and 260 × 260 μm zoomed (scale bars, 50 μm) DNA/CD31/CD163/P2RY12 images from two "
      "representative tumors (Glioma_042C1 and Glioma_041C2). "
-     "(L) Patient-level paired median distance to the nearest CD31+ endothelial cell comparing CD163+ monocyte-derived BMDMs, "
+     "(H) Patient-level paired median distance to the nearest CD31+ endothelial cell comparing CD163+ monocyte-derived BMDMs, "
      "P2RY12+ brain-resident microglia (−5.4 μm closer for BMDMs, two-sided paired Wilcoxon P = 0.0078, n = 104), and tumor cells "
      "(−13.2 μm, P = 3.27 × 10^-9, n = 106); box plots show median, IQR, and 1.5 × IQR whiskers. "
-     "(M) Perivascular distance gradients (0 to >= 120 μm from nearest CD31+ endothelial cell, n = 106 GBM patients) showing "
+     "(I) Perivascular distance gradients (0 to >= 120 μm from nearest CD31+ endothelial cell, n = 106 GBM patients) showing "
      "monocyte-derived BMDM share among macrophages (red, left axis) and mean P2RY12 protein coverage (teal, right axis); curves "
-     "and shaded bands represent means and 95% CIs. Source data are provided in Supplementary Table S7."),
+     "and shaded bands represent means and 95% CIs. Paired Core/Edge, spatial ligand–receptor, and SpaTrack analyses are shown "
+     "in Supplementary Fig. S9. Source data are provided in Supplementary Tables S6 and S8M."),
     ("Fig8_Nature_Mega.png",
      "Figure 8. Longitudinal GLASS remodeling, exploratory clinical associations, and unified cross-scale complement–scavenger contrasts. "
-     "(A) Within-patient longitudinal GLASS scatter plot (n = 39 paired primary–recurrent gliomas) showing unadjusted correlations "
-     "between longitudinal Δ No-C1Q 9-gene TAM score and ΔMES1 (red; two-sided Spearman r = 0.727, P = 1.8 × 10^-7) and "
-     "ΔHAVCR2/TIM-3 (blue; r = 0.841, P = 2.2 × 10^-11); lines and shaded bands represent linear fits and 95% CIs. "
-     "(B) Exploratory raw (grey) and T-cell/glucocorticoid-adjusted partial Spearman correlations (red; df = 25) between C1QB+ "
-     "TAM score and immune/mesenchymal signatures in anti-PD-1-treated recurrent GBM (GSE121810, n = 29; two-sided *P < 0.05, "
+     "(A) Within-patient longitudinal GLASS scatter plot (n = 39 paired primary–recurrent gliomas) showing unadjusted two-sided "
+     "Spearman correlations between Δ No-C1Q 9-gene myeloid signature (Rec − Pri) and ΔMES1 (red; ρ = 0.727, P = 1.56 × 10^-7) "
+     "and ΔHAVCR2/TIM-3 (blue; ρ = 0.841, P = 2.06 × 10^-11); lines and shaded bands represent linear fits and 95% CIs. "
+     "(B) Exploratory raw (grey) and 2-covariate (T-cell + glucocorticoid, df = 25) partial Spearman correlations (red) between "
+     "C1QB+ TAM score and immune/mesenchymal signatures in anti-PD-1-treated recurrent GBM (GSE121810, n = 29; HAVCR2 ρ = 0.816, "
+     "CD74-excluded MHC-II ρ = 0.554, PD-L2 ρ = 0.546, MES1 ρ = 0.455, HAVCR2-excluded T-exhaustion ρ = 0.046; two-sided *P < 0.05, "
      "**P < 0.01, ***P < 0.001, ns not significant). "
      "(C) Multi-cohort Cox proportional hazards forest plot (HR per 1-SD C1QB+ TAM score with 95% CIs) across TCGA-GBMLGG "
-     "(n = 664), TCGA-GBM WHO IV (n = 153), Freije GSE4412 (n = 85), Murat GSE7696 (n = 80), CPTAC-GBM proteomics (n = 96), "
-     "and pooled pure WHO IV GBM random-effects meta-analysis (n = 329; HR = 1.06, P = 0.320); dashed line indicates HR = 1.0. "
+     "(n = 664), TCGA-GBM WHO IV (n = 153), Freije GSE4412 (HGG III–IV, n = 85 profiles; HR = 1.30, P = 0.058), Murat GSE7696 "
+     "(n = 80), CPTAC-GBM proteomics (n = 96), and fixed-effects inverse-variance meta-analysis of pure WHO IV GBM (n = 329; "
+     "HR = 1.06, P = 0.320); dashed line indicates HR = 1.0. "
      "(D) Unified cross-scale dependent-correlation contrast forest plot (Δr = r[Complement, MES] − r[CD163/SPP1, MES]; points "
      "and horizontal error bars show point estimates and 95% CIs) across seven strata (Visium All 11 [n = 11], Visium IDH-wt GBM "
      "[n = 5], Visium IDH-mut [n = 6], TCGA-GBM bulk [n = 121], CPTAC-GBM proteomics [n = 99], GLASS longitudinal [n = 39], and "
@@ -256,7 +251,7 @@ MAIN_FIG_SPECS = [
      "against the 20-gene Curated Scavenger reference across all seven strata. In (D)–(E), inference uses two-sided patient-level "
      "paired bootstrap (Visium, 5,000 resamples; GLASS, 2,000 resamples) or two-sided Steiger dependent-correlation tests with "
      "Zou 95% CIs (TCGA-GBM, CPTAC-GBM, scRNA pseudobulk); *BH-FDR < 0.05 across four definitions per stratum/reference; "
-     "†nominal P < 0.05 (FDR >= 0.05). Source data are provided in Supplementary Tables S7–S8."),
+     "†nominal P < 0.05 (FDR >= 0.05). Source data are provided in Supplementary Tables S7, S8, S8P, and S8S."),
 ]
 
 # EXACT filenames on disk & journal-compliant panel-by-panel legends for ALL 8 Supplementary Figures
@@ -359,6 +354,18 @@ SUPP_FIG_SPECS = [
      "(F) Multivariable Cox proportional hazards forest plot in TCGA-GBMLGG adjusting for age (per 10 years), WHO grade, IDH/1p19q "
      "subtype, and sex (C1QB+ TAM signature per 1-SD HR = 1.20, 95% CI 1.02–1.41, two-sided Wald P = 0.031); points and error bars "
      "show HRs and 95% CIs; dashed line indicates HR = 1.0."),
+    ("FigS9_Visium_CoreEdge_LR_SpaTrack.png",
+     "Supplementary Figure S9. Paired Core versus Infiltrative Edge deconvolution, spatial ligand–receptor activity, and SpaTrack "
+     "border-to-core transcriptional trajectories in Visium spatial transcriptomics. "
+     "(A) Paired Core/Necrotic versus Infiltrative Edge comparison of C1QB expression and RCTD myeloid deconvolution weights across "
+     "four matched Zurich GBM patients (8 sections; two-sided paired Wilcoxon P values indicated; connecting lines link matched "
+     "sections from each patient). "
+     "(B) Spatial ligand–receptor (L–R) activity dot plot comparing Infiltrative Edge versus Core/Necrotic regions (dot size: "
+     "spatial L–R score; color: C1QB+ niche enrichment). "
+     "(C) SpaTrack border-to-core spatial pseudotime trajectories across three representative Visium sections (zh881t1, zh916t1, "
+     "zh1007nec) showing vector fields, least-action paths (LAP), C1QB+ TAM spatial distributions, and GAM expression trajectories. "
+     "(D) Heatmap of Z-scored GAM gene expression along the border-to-core LAP spatial pseudotime (zh881t1), illustrating "
+     "sequential transitions from border/homeostatic genes through C1QA/B/C to hypoxic/scavenger (SPP1, VEGFA, CD163) genes."),
 ]
 
 # Journal-specific Abstracts & Front Matter
@@ -421,8 +428,10 @@ NC_ABSTRACT = (
 FULL_DECLARATIONS = [
     ("Ethics approval and consent to participate: ",
      "Human glioma and normal brain tissue collection and tissue microarray construction were approved by the Ethics "
-     "Committee of Xiangya Hospital of Central South University (201306364) and the Medical Ethics Review Committee of "
-     "Shandong First Medical University, conducted in accordance with the Declaration of Helsinki with informed consent."),
+     "Committee of Xiangya Hospital of Central South University (approval no. 201306364) and the Medical Ethics Review "
+     "Committee of Shandong First Medical University (approval no. R202211090133). All procedures were conducted in "
+     "accordance with the Declaration of Helsinki, and informed consent was obtained from all participants or their "
+     "legally authorized representatives."),
     ("Data availability: ",
      "All public datasets analyzed in this study are openly accessible via NCBI GEO (GSE162631, GSE182109, GSE173278, "
      "GSE237183, GSE16011, GSE4412, GSE7696, GSE121810), cBioPortal/PDC (gbm_cptac_2021, difg_glass_2019), UCSC Xena "
@@ -444,8 +453,8 @@ FULL_DECLARATIONS = [
      "All authors read and approved the final version."),
     ("Funding: ",
      "This work was supported by the Shandong Provincial Taishan Scholar Engineering Project Special Funds "
-     "(tstp20221143 to X.Z.), the National Natural Science Foundation of China (82203592 to N.L.), and Shandong First "
-     "Medical University Excellence in Research Funds."),
+     "(tstp20221143 to X.Z.), the National Natural Science Foundation of China (82203592 to N.L.), and the Shandong First "
+     "Medical University Emerging Strategic Fields Project (202403)."),
     ("Competing interests: ",
      "The authors declare no competing financial or non-financial interests."),
     ("Acknowledgements: ",
@@ -538,20 +547,32 @@ def add_legend_p(doc, cap, size=10.5, after=8, line_spacing=1.15):
         emit(body_str[pos:])
     return p
 
+from PIL import Image as PILImage
+
 def embed_figure_section(doc, heading, specs, folder):
     doc.add_page_break()
-    add_h(doc, heading, size=12, before=4, after=6)
+    add_h(doc, heading, size=12, before=0, after=6)
     n_ok = 0
-    for fn, cap in specs:
+    for idx, (fn, cap) in enumerate(specs):
         fp = os.path.join(folder, fn)
         if not os.path.exists(fp):
             raise FileNotFoundError(f"Missing figure file: {fp}")
+        # Enforce BOTH max width (6.45 in) and max height (7.15 in on Letter page) so NO figure ever truncates!
+        with PILImage.open(fp) as im:
+            w_px, h_px = im.size
+        max_w = 6.45
+        max_h = 6.75 if idx == 0 else 7.15
+        aspect = h_px / float(w_px)
+        w_in = max_w
+        if w_in * aspect > max_h:
+            w_in = max_h / aspect
         pim = doc.add_paragraph()
         pim.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pim.paragraph_format.space_before = Pt(4); pim.paragraph_format.space_after = Pt(4)
-        pim.add_run().add_picture(fp, width=Inches(6.45))
-        add_legend_p(doc, cap, size=10.5, after=8, line_spacing=1.15)
-        doc.add_page_break()
+        pim.paragraph_format.space_before = Pt(2); pim.paragraph_format.space_after = Pt(4)
+        pim.add_run().add_picture(fp, width=Inches(w_in))
+        add_legend_p(doc, cap, size=9.8, after=6, line_spacing=1.12)
+        if idx < len(specs) - 1:
+            doc.add_page_break()
         n_ok += 1
     return n_ok
 
@@ -580,7 +601,7 @@ for pref, txt in FULL_DECLARATIONS: add_p(d_v16, txt, bold_prefix=pref, size=10.
 add_h(d_v16, "References", size=12)
 for r in REFS_36: add_p(d_v16, r, size=10, after=3, line_spacing=1.15, hanging=0.25)
 n1 = embed_figure_section(d_v16, "Figure Legends (Figures 1–8)", MAIN_FIG_SPECS, MAIN_DIR)
-n2 = embed_figure_section(d_v16, "Supplementary Figure Legends (Supplementary Figures S1–S8)", SUPP_FIG_SPECS, SUPP_DIR)
+n2 = embed_figure_section(d_v16, "Supplementary Figure Legends (Supplementary Figures S1–S9)", SUPP_FIG_SPECS, SUPP_DIR)
 out_v16 = os.path.join(PKG_DIR, "01_Manuscript", "Manuscript_C1QB_TAM_Glioma_v16_Final.docx")
 d_v16.save(out_v16)
 print(f"Refreshed V16 Master Full DOCX: {out_v16} ({os.path.getsize(out_v16)/1e6:.2f} MB, embedded={n1+n2}/16)")
@@ -630,7 +651,7 @@ d_no_sup = init_doc()
 add_h(d_no_sup, "Supplementary Information", size=14, before=0, after=4)
 add_p(d_no_sup, TITLE, size=11, after=4, italic=True, line_spacing=1.15)
 add_p(d_no_sup, AUTHORS, size=10.5, after=10, line_spacing=1.15)
-embed_figure_section(d_no_sup, "Supplementary Figures S1–S8", SUPP_FIG_SPECS, SUPP_DIR)
+embed_figure_section(d_no_sup, "Supplementary Figures S1–S9", SUPP_FIG_SPECS, SUPP_DIR)
 d_no_sup.save(os.path.join(NO_DIR, "Supplementary_Information_NeuroOncology.docx"))
 
 # Cover Letter for Neuro-Oncology
@@ -699,7 +720,7 @@ d_nc_sup = init_doc()
 add_h(d_nc_sup, "Supplementary Information", size=14, before=0, after=4)
 add_p(d_nc_sup, TITLE, size=11, after=4, italic=True, line_spacing=1.15)
 add_p(d_nc_sup, AUTHORS, size=10.5, after=10, line_spacing=1.15)
-embed_figure_section(d_nc_sup, "Supplementary Figures S1–S8", SUPP_FIG_SPECS, SUPP_DIR)
+embed_figure_section(d_nc_sup, "Supplementary Figures S1–S9", SUPP_FIG_SPECS, SUPP_DIR)
 d_nc_sup.save(os.path.join(NC_DIR, "Supplementary_Information_NatureCommunications.docx"))
 
 # Cover Letter for Nature Communications
