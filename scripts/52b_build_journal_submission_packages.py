@@ -68,97 +68,243 @@ DISC_PARAS    = extract_section("Discussion", "Conclusions")
 CONC_PARAS    = extract_section("Conclusions", "Declarations")
 REFS_36       = extract_section("References", "Figure Legends")
 
-# Exact 8 Main Figure filenames & corrected legends (fixing Fig. 3 B-G exact panel order!)
+# Exact 8 Main Figure filenames & complete panel-by-panel legends (every single panel A–M verified against rendered PNGs)
 MAIN_FIG_SPECS = [
     ("Fig1_Nature_Mega.png",
-     "Figure 1. Multi-omic identification of C1QB-associated myeloid populations in human glioma. "
-     "(A) Study workflow integrating exploratory iTRAQ proteomics (n = 15), external CPTAC-GBM proteomics (n = 99), "
-     "single-cell RNA-seq (123,125 quality-filtered cell profiles), 72-patient 7-color TMA mIF, stratified Visium "
-     "spatial transcriptomics, 106-patient external IMC, bulk cohorts, and paired GLASS recurrence. (B) Multi-cohort "
-     "dataset matrix. (C–D) Exploratory iTRAQ DEP heatmap and functional enrichment. (E–J) Multi-omic prioritization "
-     "funnel, external CPTAC-GBM protein–mRNA concordance (C1QB r = 0.722, P = 3.23e-17), and mesenchymal correlation."),
+     "Figure 1. Multi-omic identification and proteomic validation of C1QB-associated myeloid populations in human glioma. "
+     "(A) Study workflow integrating exploratory iTRAQ tissue proteomics (n = 15) and external CPTAC-GBM replication (n = 99), "
+     "multi-omic and spatial dissection (harmonized scRNA-seq, bulk cohorts, Visium spatial transcriptomics, GLASS longitudinal pairs, "
+     "and anti-PD-1 rGBM), and spatial proteomics validation (72-patient 7-color TMA mIF and 106-patient external IMC). "
+     "(B) Multi-cohort dataset matrix detailing core discovery/spatial cohorts (top) and external validation cohorts (bottom). "
+     "(C) Exploratory iTRAQ proteomics heatmap showing log2 fold changes (versus normal brain) across WHO grades I–IV for complement, "
+     "myeloid/immune, and neuronal proteins. "
+     "(D) Gene Ontology biological process enrichment of differentially expressed proteins (lollipop plot of −log10 BH-adjusted P values, "
+     "gene counts, and fold enrichment highlighting humoral immune response and classical complement activation). "
+     "(E) Four-tier multi-omic candidate prioritization funnel narrowing 1,040 mapped iTRAQ DEPs to 442 WHO IV-upregulated proteins "
+     "(fold change ≥ 2.0), 130 TCGA RNA-concordant genes (GBM > LGG, FDR < 0.05), 29 multivariable Cox candidates (HR > 1, P < 0.05), "
+     "and 7 scRNA myeloid-specific genes (specificity ≥ 0.70). "
+     "(F) Single-cell myeloid specificity index versus percentage of myeloid cells expressing each candidate (point size scaled by "
+     "multivariable Cox HR), highlighting C1QB alongside the remaining six Tier-4 myeloid candidates (C1QC, APOC1, TYMP, SERPINA1, LYZ, ITGAM). "
+     "(G) External CPTAC-GBM protein–mRNA Spearman concordance across complement and myeloid proteins (n = 99; C1QB r = 0.72, P = 3.23e-17). "
+     "(H) CPTAC-GBM protein–protein Spearman correlation matrix (n = 99) among complement/myeloid, MES1, and glial markers. "
+     "(I) Scatter plot of CPTAC-GBM C1QB protein abundance (log2 ratio, n = 99) against MES1 (r = 0.56, P = 1.8e-09) and AC "
+     "(r = −0.17, P = 0.09) protein state Z-scores. "
+     "(J) CPTAC-GBM protein Spearman correlations (n = 99) of C1QB protein, Complement 4-gene protein score, and No-C1Q 9-gene TAM "
+     "protein score across malignant states (MES1, MES2, Glucocorticoid, OPC-like, AC-like, NPC-like)."),
     ("Fig2_Nature_Mega.png",
-     "Figure 2. Single-cell heterogeneity of C1QB-positive myeloid populations across glioma stages. "
-     "(A–D) Global UMAP of 123,125 harmonized quality-filtered cell profiles across GSE162631, GSE182109, and GSE173278 "
-     "showing myeloid-restricted C1QB expression. (E) Myeloid UMAP (59,103 cells, 14 states) and marker dot plot. "
-     "(F–H) CollecTRI transcription factor regulon activity highlighting IRF5, SPI1, and MAF."),
+     "Figure 2. Single-cell heterogeneity and transcriptional regulation of C1QB-positive myeloid populations across glioma stages. "
+     "(A) Global UMAP of 123,125 harmonized quality-filtered cell profiles across GSE162631, GSE182109, and GSE173278 colored by major "
+     "cell lineages (myeloid compartment outlined by dashed line). "
+     "(B) Global UMAP feature plot of C1QB expression demonstrating myeloid-restricted transcription. "
+     "(C) Global UMAP feature plot of the composite C1Q score. "
+     "(D) Global UMAP feature plots of canonical lineage markers (PECAM1, PDGFRB, PTPRC, GFAP, OLIG2, MBP, CD3D, C1QA, and SPP1). "
+     "(E) Sub-clustered myeloid UMAP (59,103 cells resolved into 14 transcriptional states; left) paired with a marker-gene dot plot "
+     "showing expressing cell fraction and scaled mean expression across all 14 states (right). "
+     "(F) Top transcription factors ranked by Spearman correlation between CollecTRI regulon activity and MP1_Complement_APC usage "
+     "(positive regulators in red, negative regulators in blue). "
+     "(G) Heatmap of Z-scored CollecTRI transcription factor activities (univariate linear model, ULM) across all 14 myeloid subtypes. "
+     "(H) Myeloid UMAP feature plots of representative regulon activities (IRF5, PITX3, SPI1, and MAF)."),
     ("Fig3_Nature_Mega.png",
      "Figure 3. Grade-associated CD14 and CD68 remodeling within C1QB-positive myeloid populations across 72 human gliomas. "
-     "(A) Representative 7-color mIF merge (50 um scale bar), zoomed fields (20 um scale bar), and single-channel images "
-     "(IBA1, C1QB, CD68, CD14) across WHO grades I–IV under uniform intensity scaling (0.325 um/px). "
-     "(B–C) WHO III–IV escalation of CD68+ proportion (Kruskal–Wallis P = 0.0081, rho = +0.39) and CD68+C1QB+IBA1+ "
-     "density (P = 0.0359, rho = +0.32). (D–E) WHO III–IV escalation of CD14+ proportion (P = 0.0320, rho = +0.30) and "
-     "CD14+C1QB+IBA1+ density (P = 0.0837, rho = +0.24, IV vs. I P = 0.0488). (F–G) No detectable grade-associated "
-     "differences in TMEM119+ fraction (P = 0.7646) or overall C1QB+IBA1+/IBA1+ coverage (P = 0.9725)."),
+     "(A) Representative 7-color mIF images across WHO grades I–IV (n = 16, 18, 19, 19 patients), showing merged fields (50 μm scale bars), "
+     "zoomed regions (20 μm scale bars), and single-channel IBA1, C1QB, CD68, and CD14 staining under uniform intensity scaling (0.325 μm/px). "
+     "(B) Percentage of CD68+ detections among C1QB+IBA1+ myeloid cells across WHO grades I–IV (Kruskal–Wallis P = 0.0081, "
+     "Spearman ρ = +0.39, P = 6.8e-04; WHO IV vs. I P = 0.0018). "
+     "(C) Log10-transformed CD68+C1QB+IBA1+ cell density (cells/mm²) across WHO grades I–IV (KW P = 0.0359, ρ = +0.32, P = 0.0056; "
+     "WHO IV vs. I P = 0.0196). "
+     "(D) Percentage of CD14+ detections among C1QB+IBA1+ myeloid cells across WHO grades I–IV (KW P = 0.0320, ρ = +0.30, P = 0.0116; "
+     "WHO IV vs. I P = 0.0077). "
+     "(E) Log10-transformed CD14+C1QB+IBA1+ cell density (cells/mm²) across WHO grades I–IV (KW P = 0.0837, ρ = +0.24, P = 0.0459; "
+     "WHO IV vs. I P = 0.0488). "
+     "(F) Percentage of TMEM119+ detections among C1QB+IBA1+ myeloid cells across WHO grades I–IV showing no detectable grade difference "
+     "(KW P = 0.7646, ρ = −0.02, P = 0.8804). "
+     "(G) Overall C1QB+IBA1+/IBA1+ coverage across WHO grades I–IV showing no detectable grade difference (KW P = 0.9725, ρ = +0.01, "
+     "P = 0.9447)."),
     ("Fig4_Nature_Mega.png",
      "Figure 4. Spatial organization, leave-C1QB-out validation, and abundance-matched null modeling of C1QB-positive "
      "macrophage neighborhoods across 72 gliomas (659,784 IBA1-positive detections). "
-     "(A) Representative WHO IV full-core 35-um cellular neighborhood (CN1–CN4) map (500 um scale bar). "
-     "(B–C) Grade-associated expansion of quadruple-positive CD14+CD68+C1QB+ detections (6.5-fold, KW P = 0.0023) and "
-     "CN1 niches (39-fold, KW P = 0.0012). (D) 0–150 um pair enrichment curves (n = 64) showing homotypic TAM–TAM "
-     "enrichment (2.31x, one-sample vs. 1.0 P = 3.53e-12) and reduced heterotypic TAM–microglia co-occurrence (0.81x, "
-     "one-sample vs. 1.0 P = 1.11e-05; paired P = 2.07e-11). (E) Primary leave-C1QB-out, leave-self-out paired "
-     "validation (n = 47): centroid-associated C1QB intensity remains 22.9% higher inside CN1_noC1QB than CN2_noC1QB "
-     "(9.09 vs. 7.40 a.u., 37/47, P = 6.82e-06; DAPI P = 0.220). (F) Abundance-matched random-labelling null model "
-     "(200 perms/core, n = 66): median Z_spatial = +6.32 (51/66 Z > 2, P = 2.79e-09) with no detectable grade difference "
-     "in standardized aggregation (KW P = 0.563). (G) 15-fold expansion in 40-um maximum connected TAM island size "
-     "(19.5 to 298.0 cells, KW P = 0.0074; area-adjusted HC3 P = 4.22e-07; observed/null 2.23x–3.14x)."),
+     "(A) Representative WHO grade IV full-core 35-μm cellular neighborhood map (Pos 68; 500 μm scale bar) classifying IBA1-positive "
+     "detections into CN1 (CD14+CD68+ TAM), CN2 (TMEM119+ microglia), CN3 (transitional), and CN4 (baseline). "
+     "(B) Grade-associated expansion of quadruple-positive CD14+CD68+C1QB+ TAM proportion across 72 gliomas (6.5-fold, KW P = 0.0023, "
+     "ρ = +0.43, P = 1.4e-04; WHO IV vs. I P = 0.0004). "
+     "(C) Grade-associated expansion of CN1 TAM niche fraction across 72 gliomas (39-fold, KW P = 0.0012, ρ = +0.47, P = 2.8e-05; "
+     "WHO IV vs. I P = 0.0002). "
+     "(D) Spatial pair enrichment curves across 0–150 μm (n = 64 patients) showing homotypic TAM–TAM enrichment (2.31× at 0–25 μm, "
+     "one-sample vs. 1.0 P = 3.53e-12) versus reduced heterotypic TAM–microglia co-occurrence (0.81×, one-sample vs. 1.0 P = 1.11e-05; "
+     "paired P = 2.07e-11). "
+     "(E) Primary leave-C1QB-out, leave-self-out paired validation (n = 47 patients): centroid-associated C1QB protein intensity remains "
+     "22.9% higher inside CN1_noC1QB than paired CN2_noC1QB niches (9.09 vs. 7.40 a.u., 37/47 patients, Wilcoxon P = 6.82e-06; "
+     "DAPI negative control P = 0.220). "
+     "(F) Abundance-matched random-labelling spatial null model (200 permutations/core, n = 66 patients): median Z_spatial = +6.32 "
+     "(51/66 patients with Z > 2, P = 2.79e-09) with no detectable grade-associated difference in standardized aggregation (KW P = 0.563). "
+     "(G) Maximum 40-μm connected TAM island size across WHO grades (n = 66 patients): 15-fold expansion from WHO I to IV "
+     "(19.5 to 298.0 cells, KW P = 0.0074, ρ = +0.38, P = 9.9e-04; tissue-area-adjusted HC3 OLS Grade P = 4.22e-07; "
+     "observed/null ratio 2.23×–3.14×)."),
     ("Fig5_Nature_Mega.png",
      "Figure 5. Consensus NMF myeloid programs (K = 8), glucocorticoid confounding control, and cross-cohort decomposition. "
-     "(A–C) Consensus NMF (K = 8, cosine stability = 0.9999) resolving MP1_Complement_APC (C1QA/B/C-removal sensitivity "
-     "r = 0.987) and MP3_Complement_APC_2. (D–F) Glucocorticoid segregation (MP7_Glucocorticoid vs. MP3 r = -0.43; "
-     "TCGA-GBMLGG GC VIF = 1.114). (G–J) Five-cohort pan-myeloid-adjusted matrix, nested OLS, overlap-excluded Miller "
-     "reference alignment, and GBM myeloid-dominant HAVCR2 origin (96.5% raw UMI)."),
+     "(A) Consensus NMF rank selection across K = 6–10 showing mean best-match cross-seed cosine stability (red) and Frobenius "
+     "reconstruction error (blue), selecting K = 8 (cosine stability = 0.9999). "
+     "(B) Heatmap of Z-scored usage for all eight NMF myeloid programs (MP1–MP8) across the 14 myeloid subtypes (n = 59,103 cells). "
+     "(C) Myeloid UMAP colored by MP1_Complement_APC usage with C1QA/B/C-removal sensitivity check (full vs. No-C1Q r = 0.987; "
+     "NMF usage vs. No-C1Q r = 0.822). "
+     "(D) Pairwise Spearman correlation matrix among MP1–MP8, glucocorticoid score, and hypoxia score across myeloid cells "
+     "(highlighting MP7_Glucocorticoid vs. MP3 r = −0.43). "
+     "(E) Donor-level scatter plot of myeloid glucocorticoid score (FKBP5/TSC22D3/DUSP1) versus MP1_Complement_APC usage across "
+     "LGG, ndGBM, and rGBM tumors (Spearman r = 0.17, P = 0.392). "
+     "(F) Incremental variance explained (ΔR², %) in TCGA-GBMLGG (n = 628; full model R² = 69.3%; glucocorticoid proxy ΔR² = 0.5%, "
+     "VIF = 1.114). "
+     "(G) Five-cohort pan-myeloid-adjusted Spearman correlation heatmap comparing 11 complement, scavenger, and NMF myeloid signatures "
+     "with MES1 across TCGA-GBM (n = 121), CPTAC proteomics (n = 99), scRNA pseudobulk (n = 23, MES2), Visium ST (n = 11 patients), "
+     "and GLASS longitudinal Δ (n = 39, 3-covariate adjusted). "
+     "(H) Nested OLS incremental ΔR² (%) for explaining MES1 when adding C1QB, Complement 4-gene, or MP3 (NMF) on top of "
+     "PanMyeloid + CD163 + SPP1 in TCGA-GBM WHO IV (n = 121) and TCGA-GBMLGG (n = 628). "
+     "(I) Overlap-excluded Spearman correlations (removing shared genes) aligning myeloid signatures against Miller et al. curated "
+     "complement and scavenger references across single-cell and donor-level analyses. "
+     "(J) Myeloid share of total intratumoral HAVCR2 expression (raw UMI and log1p share) across normal brain, LGG, primary GBM, "
+     "recurrent GBM, and combined GBM (96.5% raw UMI in GBM vs. 2.2% in T/NK cells)."),
     ("Fig6_Nature_Mega.png",
-     "Figure 6. Myeloid transcriptional programs associate with mesenchymal malignant states and candidate cell–cell "
-     "interactions. (A–D) Neftel 2D butterfly density of 53,169 CNV-validated malignant cells and stage transitions. "
-     "(E–G) Donor-level coupling between C1QB+ TAM fraction and MES2/MES1 across 23 independent tumors. (H–I) Candidate "
-     "LIANA myeloid–malignant ligand–receptor interactions and HAVCR2 lineage stratification."),
+     "Figure 6. Myeloid transcriptional programs associate with mesenchymal malignant states and candidate cell–cell interactions. "
+     "(A) Chr7 gain minus Chr10 loss CNV score distributions across LGG (n = 7,148), ndGBM (n = 41,010), and rGBM (n = 5,011) "
+     "malignant cells versus diploid reference (−0.024; Wilcoxon P < 2.2e-16). "
+     "(B) Neftel 2D butterfly plot of 53,169 CNV-validated malignant cells displaying relative meta-module scores across MES-like (30.2%), "
+     "AC-like (26.0%), NPC-like (16.3%), and OPC-like (15.4%) cellular states. "
+     "(C) Alluvial stacked bar chart summarizing malignant cellular state proportions across LGG, ndGBM, and rGBM stages. "
+     "(D) Donor-level scatter plot demonstrating positive coupling between C1QB+ TAM proportion among myeloid cells and mean MES2 "
+     "hypoxic-mesenchymal score across n = 23 independent tumors (Spearman r = 0.66, P = 0.0006). "
+     "(E) LIANA consensus ligand–receptor (L–R) interaction count matrix (P < 0.05) across sender and receiver cell types. "
+     "(F) Dot plot of top outgoing LIANA L–R pairs from C1QB+ TAMs to target cell types (colored by −log10 magnitude rank), including "
+     "APOE→SORL1, SPP1→CD44, C1QA→CD93, C1QB→C1QBP, and C1QB→LRP1. "
+     "(G) Dot plot of top incoming LIANA L–R pairs from microenvironment source cell types to C1QB+ TAMs, including APP→CD74, "
+     "S100A9/A8→ITGB2/CD68, TIMP1→CD63, and APOE→TREM2."),
     ("Fig7_Nature_Mega.png",
      "Figure 7. Stratified Visium spatial niches and external 106-patient GBM IMC perivascular validation. "
-     "(A–J) Dual-center Visium spatial transcriptomics (GSE237183: 11 glioma patients — 5 IDH-wildtype GBMs and 6 "
-     "IDH-mutant gliomas; 15 sections, 29,786 spots): spatial niches (N1–N5), vascular and hypoxic distance GAM curves, "
-     "MISTy multi-view importance, paired Core vs. Edge deconvolution, and SpaTrack border-to-core transcriptional "
-     "ordering. (K–M) External Karimi et al. primary IDH-wildtype GBM IMC (106 patients, 616,561 cells): multi-channel "
-     "DNA/CD31/CD163/P2RY12 imaging (200 um and 50 um scale bars; K), patient-level paired median distance to nearest "
-     "CD31+ endothelium (-5.4 um for CD163+ macrophages vs. P2RY12+ microglia, P = 0.0078; L), and 0–120+ um "
-     "perivascular distance gradients (M)."),
+     "(A) Within-slice spatial Spearman correlations between C1QB+ TAM abundance and Neftel malignant states (MES1, MES2, AC, OPC, NPC) "
+     "across Zurich discovery (8 slices, RCTD) and BWH/MGH external Visium cohorts (7 slices, No-C1Q 9-gene signature). "
+     "(B) Heatmap of Z-scored cellular and state enrichment defining five recurrent spatial niches (N1: Brain Border, N2: AC/OPC Tumor, "
+     "N3: Perivascular C1QB–MES1, N4: Hypoxic MES2 Core, N5: Mixed OPC–Myeloid). "
+     "(C) Representative Visium spatial map displaying niches N1–N5 across tissue coordinates. "
+     "(D) Generalized additive model (GAM) curves of standardized abundance scores across physical distance (0–700 μm) to the nearest "
+     "vascular spot. "
+     "(E) GAM curves of standardized abundance scores across physical distance (0–700 μm) to the nearest hypoxic/necrotic spot. "
+     "(F) MISTy multi-view spatial modeling showing cross-validated R² across Intra (0 μm), Intra+Juxta (≤130 μm), and Intra+Juxta+Para "
+     "(≤450 μm) views (top) and mean multi-view random-forest importance of predictor states (bottom). "
+     "(G) Paired Core/Necrotic versus Infiltrative Edge comparison of C1QB expression and RCTD myeloid deconvolution weights across "
+     "matched Zurich patient sections. "
+     "(H) Spatial ligand–receptor (L–R) activity dot plot comparing Infiltrative Edge versus Core/Necrotic regions (dot size: spatial "
+     "L–R score; color: C1QB+ niche enrichment). "
+     "(I) SpaTrack border-to-core spatial pseudotime trajectories across three representative Visium sections displaying vector fields, "
+     "least-action paths (LAP), C1QB+ TAM distributions, and GAM expression curves. "
+     "(J) Heatmap of Z-scored GAM gene expression along the border-to-core LAP spatial pseudotime (zh881t1), highlighting sequential "
+     "progression from homeostatic/border genes through C1QA/B/C to hypoxic/scavenger (SPP1, VEGFA, CD163) genes. "
+     "(K) External Karimi et al. primary IDH-wildtype GBM imaging mass cytometry (IMC; 106 patients, 616,561 cells) showing full-core "
+     "(200 μm scale bars) and 260 × 260 μm zoomed (50 μm scale bars) DNA/CD31/CD163/P2RY12 images from two representative tumors "
+     "(Glioma_042C1 and Glioma_041C2). "
+     "(L) Patient-level paired median distance to nearest CD31+ endothelial cell comparing CD163+ monocyte-derived BMDMs, P2RY12+ "
+     "brain-resident microglia (−5.4 μm closer for BMDMs, paired P = 0.0078, n = 104), and tumor cells (−13.2 μm, P = 3.27e-09, n = 106). "
+     "(M) Perivascular distance gradients (0 to ≥120 μm from nearest CD31+ endothelial cell, n = 106 GBM patients) showing higher BMDM "
+     "share near vessels alongside increasing P2RY12 protein coverage at greater vascular distances."),
     ("Fig8_Nature_Mega.png",
-     "Figure 8. Longitudinal GLASS remodeling, exploratory clinical associations, and unified cross-scale complement–scavenger "
-     "contrasts. (A) Within-patient GLASS longitudinal trajectories (n = 39 paired primary–recurrent gliomas; No-C1Q "
-     "9-gene vs. Delta MES1 Spearman r = 0.727 and Delta HAVCR2 r = 0.841). (B) Exploratory partial Spearman correlations "
-     "in anti-PD-1-treated recurrent GBM (GSE121810, n = 29). (C) Multi-cohort C1QB+ TAM hazard ratio forest plot (pooled "
-     "grade IV GBM HR = 1.06, P = 0.320). (D–E) Unified cross-scale dependent-correlation contrast forest plots (Delta r = "
-     "r[Complement] - r[Scavenger]) with 95% CIs and BH-FDR across seven strata comparing four complement definitions "
-     "(C1Q 3-gene, Complement 4-gene, MP3, TAM-7) against canonical CD163/SPP1 (D) and the 20-gene Curated Scavenger "
-     "reference (E)."),
+     "Figure 8. Longitudinal GLASS remodeling, exploratory clinical associations, and unified cross-scale complement–scavenger contrasts. "
+     "(A) Within-patient longitudinal GLASS scatter plot (n = 39 paired primary–recurrent gliomas) showing unadjusted correlations between "
+     "longitudinal Δ No-C1Q 9-gene TAM score and ΔMES1 (Spearman r = 0.727, P = 1.8e-07) and ΔHAVCR2/TIM-3 (Spearman r = 0.841, P = 2.2e-11). "
+     "(B) Exploratory raw and T-cell/glucocorticoid-adjusted partial Spearman correlations (df = 25) between C1QB+ TAM score and immune/"
+     "mesenchymal signatures in anti-PD-1-treated recurrent GBM (GSE121810, n = 29). "
+     "(C) Multi-cohort hazard ratio forest plot (per 1-SD C1QB+ TAM score with 95% CIs) across TCGA-GBMLGG (n = 664), TCGA-GBM (n = 153), "
+     "Freije GSE4412 (n = 85), Murat GSE7696 (n = 80), CPTAC-GBM proteomics (n = 96), and pooled pure WHO IV GBM meta-analysis "
+     "(n = 329; HR = 1.06, P = 0.320). "
+     "(D) Unified cross-scale dependent-correlation contrast forest plot (Δr = r[Complement, MES] − r[CD163/SPP1, MES] with 95% CIs and "
+     "BH-FDR significance) across seven strata (Visium All 11, Visium IDH-wt GBM, Visium IDH-mut, TCGA-GBM bulk, CPTAC-GBM proteomics, "
+     "GLASS longitudinal, and scRNA donor pseudobulk) for four complement definitions (C1Q 3-gene, Complement 4-gene, MP3, and TAM-7). "
+     "(E) Parallel unified cross-scale dependent-correlation contrast forest plot comparing the same four complement definitions against "
+     "the 20-gene Curated Scavenger reference across all seven strata."),
 ]
 
-# EXACT filenames on disk for ALL 8 Supplementary Figures (fixes 10 -> 16 embedded figures!)
+# EXACT filenames on disk & complete panel-by-panel legends for ALL 8 Supplementary Figures
 SUPP_FIG_SPECS = [
     ("FigS1_Spatial_Paired_4Patients_8Slices.png",
-     "Supplementary Figure S1. Paired Core versus Infiltrative Edge Visium spatial slices across four Zurich GBM patients (8 sections)."),
+     "Supplementary Figure S1. Paired Core versus Infiltrative Edge Visium spatial slices across four Zurich GBM patients (8 sections). "
+     "Spatial maps are arranged by patient (top-left: ZH881 Core [zh881t1] and Edge [zh881inf]; top-right: ZH916 Core [zh916t1] and "
+     "Edge [zh916inf]; bottom-left: ZH1007 Core [zh1007nec] and Edge [zh1007inf]; bottom-right: ZH1019 Core [zh1019t1] and Edge [zh1019inf]). "
+     "For each section, the three columns display spatial C1QB expression (with Moran's I autocorrelation statistic), RCTD-deconvolved "
+     "C1QB+ TAM weight, and RCTD-deconvolved homeostatic microglia weight."),
     ("FigS2_Origin_Shift_and_GBM_Polarity.png",
-     "Supplementary Figure S2. Lineage-associated transcriptional shift within C1QB-high myeloid cells and exploratory "
-     "scavenger-minus-complement Polarity Index survival analyses in pure GBM (CPTAC-GBM and pooled TCGA+CPTAC)."),
+     "Supplementary Figure S2. Lineage-associated transcriptional shift within C1QB-high myeloid cells and exploratory Polarity Index "
+     "survival analyses in pure GBM. "
+     "(A) Stacked bar chart of lineage-origin composition (brain-resident microglia versus monocyte/THBS1+ MDSC origin) within C1QB-high "
+     "myeloid cells across normal brain (n = 6,297), LGG (n = 2,010), ndGBM (n = 17,639), and rGBM (n = 3,605). "
+     "(B) Scatter plot of brain-resident microglia origin score versus monocyte/THBS1+ MDSC origin score across myeloid clusters, "
+     "colored by mean SPP1/CD163 expression. "
+     "(C) Forest plot of exploratory scavenger-minus-complement Polarity Index hazard ratios (per 1-SD with 95% CIs) across TCGA-GBMLGG "
+     "(n = 664), TCGA-GBM WHO IV (n = 153), CPTAC-GBM proteomics (n = 96; HR = 1.41, P = 0.0176), pooled pure GBM (n = 249; "
+     "Z[CD163,SPP1] − Z[C1Q] HR = 1.23, P = 0.006; Z[SPP1] − Z[C1QC] HR = 1.20, P = 0.0294), and absolute C1QB+ TAM reference "
+     "(n = 329; HR = 1.06, P = 0.32)."),
     ("FigS3_ShiftedGrid_VascularSensitivity_PairedContrasts.png",
-     "Supplementary Figure S3. Shifted-grid spatial split-half replication, 5%–20% vascular threshold sensitivity matrix, "
-     "and patient-level paired contrasts across all 11 Visium glioma patients."),
+     "Supplementary Figure S3. Shifted-grid spatial split-half replication, vascular threshold sensitivity, and patient-level paired "
+     "contrasts across Visium and GLASS cohorts. "
+     "(A) Exact 2^11 (= 2,048) sign-flip permutation null distribution for patient-mean shifted-grid split-half partial correlation "
+     "(out-of-spot MES1 versus adjusted myeloid score across 48 spatial shifts), demonstrating significant replication for MP3-clean "
+     "(r = 0.30, 10/11 positive, P = 0.0029) and TAM-7 (r = 0.23, 9/11 positive, P = 0.0059). "
+     "(B) Vascular landmark threshold sensitivity heatmap across top 5%, 10%, 15%, and 20% vascular cutoffs (n = 11 Visium glioma "
+     "patients) showing consistent negative correlations (closer to vessels) across MP3-clean, No-C1Q 9-gene, TAM-7, Complement 4-gene, "
+     "and C1QB. "
+     "(C) Paired bootstrap difference forest plot (Δr with 95% bootstrap CIs) contrasting complement versus CD163/SPP1 and scavenger "
+     "programs across Visium (n = 11) and GLASS (n = 39)."),
     ("FigS4_Exploratory_drug2cell.png",
-     "Supplementary Figure S4. Exploratory single-cell drug2cell compound prioritization across glioma myeloid states."),
+     "Supplementary Figure S4. Exploratory single-cell drug2cell compound prioritization across glioma myeloid states. "
+     "(A) Scatter plot of mean drug2cell score difference (C1QB_high minus C1QB_low TAMs) versus Wilcoxon rank-sum Z-score highlighting "
+     "top prioritized compounds (including pegcetacoplan, belimumab, tipiracil, pexidartinib, temsirolimus, and alpidem). "
+     "(B) Heatmap of row Z-scored drug2cell scores for the top 20 candidate compounds across all 14 myeloid subtypes. "
+     "(C) Myeloid UMAP feature plots of drug2cell scores for four representative compounds: pegcetacoplan (C3), pexidartinib "
+     "(CSF1R/KIT), temsirolimus (mTOR), and alpidem (TSPO)."),
     ("FigS5_TMA_Spatial_Proteomics_Segregation.png",
-     "Supplementary Figure S5. Whole-core 26-um tile and 1.30-um subcellular co-localization across 72 gliomas and "
-     "full-marker CN1 vs. CN2 C1QB intensity sensitivity analysis (n = 46)."),
+     "Supplementary Figure S5. Whole-core cellular neighborhood mapping, multi-scale spatial co-localization across 72 gliomas, and "
+     "full-marker CN1 versus CN2 sensitivity analysis. "
+     "(A) Representative WHO grade IV full-core 35-μm cellular neighborhood map (Pos 59; left) paired with the matched 7-color mIF "
+     "whole-core image (0.325 μm/px OME-TIFF; right; 500 μm scale bars), with numbered boxes 1–6 indicating zoomed regions. "
+     "(B) Schematic of local 35-μm neighborhood composition for CD14+CD68+C1QB+ TAMs, TMEM119+ resident microglia, CD14/CD68 "
+     "single-positive C1QB+ cells, and baseline myeloid cells. "
+     "(C) High-magnification 7-color mIF views of numbered regions 1–6 from panel (A) (50 μm scale bars) illustrating CN1 TAM core "
+     "(merge, CD68, CD14), CN3 transitional C1QB/IBA1 niche, and CN2 TMEM119+ resident microglia niche. "
+     "(D) Patient-level 26-μm spatial tile Spearman correlations across 72 gliomas comparing CD68 vs. CD14 against CD68 vs. TMEM119 "
+     "(paired P = 8.10e-08) and CD14 vs. TMEM119 (paired P = 2.52e-13). "
+     "(E) Subcellular 1.3-μm co-localization Spearman correlations within IBA1+C1QB+ detections across 72 gliomas comparing CD68 vs. CD14 "
+     "against CD68 vs. TMEM119 (paired P = 2.42e-13) and CD14 vs. TMEM119 (paired P = 2.05e-13). "
+     "(F) Sensitivity analysis using full-marker CN1 versus CN2 definitions (n = 46 paired patients) showing 48.4% higher centroid-associated "
+     "C1QB intensity in CN1 than CN2 (45/46 patients, paired Wilcoxon P = 5.68e-14; 50-μm DAPI negative control P = 0.35)."),
     ("FigS6_TMA_MegaPatch_Coalescence_and_BoundaryShells.png",
-     "Supplementary Figure S6. Spatial graph topology, CD68 Gini inequality, TMEM119+ microglia assortativity, and "
-     "0–250 um CN1 radial boundary decay shell (n = 51)."),
+     "Supplementary Figure S6. Spatial graph topology, CD68 Gini inequality, TMEM119+ microglia assortativity, and CN1 radial boundary "
+     "decay across 72 human gliomas. "
+     "(A) Representative 40-μm spatial connectivity maps comparing fragmented TAM islands in WHO grade I (Pos 7, max island = 7 cells; "
+     "left) with coalescing TAM mega-patches in WHO grade IV (Pos 58, median WHO IV max island = 298 cells; right; 500 μm scale bars). "
+     "(B) Log10-transformed maximum contiguous 40-μm TAM island size across WHO grades I–IV (n = 72 patients; KW P = 0.0074, ρ = +0.38, "
+     "P = 9.9e-04; WHO IV vs. I: 19.5 to 298 cells, 15-fold, P = 0.0010; mega-patch ≥15 cells fraction 8.5% to 53.7%, P = 0.0048). "
+     "(C) Grade-associated trajectories of 100-μm CD68 spatial Gini inequality (red; KW P = 0.017, ρ = +0.36) and 35-μm TMEM119 spatial "
+     "assortativity (purple; KW P = 0.011, ρ = +0.30) across WHO grades I–IV (median ± IQR). "
+     "(D) Within-core standardized fluorescence intensity (Z-score) of CD14, C1QB, CD68, and TMEM119 across concentric radial shells "
+     "(0–400 μm) outside the CN1 TAM niche boundary (n = 51 patients), showing a sharp ~50 μm boundary decay for CD14, C1QB, and CD68 "
+     "(inside CN1 vs. 150–250 μm all P = 1.42e-14)."),
     ("FigS7_TMA_QC_and_P0_Hardening.png",
-     "Supplementary Figure S7. 7-color TMA centroid detection visual overlay verification (WHO IV Pos 59 and WHO I Pos 16; "
-     "50 um scale bars), complete cohort inclusion flow (81 -> 75 table / 74 OME-TIFF -> 72 patients -> 66/64/51/47/46), "
-     "and per-grade QC (IBA1+ cell count KW P = 0.860; effective tissue area P = 0.021; IBA1+ density P = 0.284)."),
+     "Supplementary Figure S7. Seven-color TMA centroid detection overlay verification, complete cohort inclusion flow, and per-grade "
+     "technical quality control. "
+     "(A) Visual overlay verification of IBA1-positive centroid detections on raw 7-color mIF fields (50 μm scale bars) for representative "
+     "WHO grade IV (Pos 59, n = 167 detections) and WHO grade I (Pos 16, n = 343 detections) tissue cores. "
+     "(B) Complete nine-tier TMA cohort inclusion and exclusion table reconciling 81 initial slide cores, 75 graded summary cores, "
+     "74 whole-core OME-TIFF spatial images, 72 unique graded patients, and exact analytical sub-cohorts (n = 66, 64, 51, 47, and 46). "
+     "(C) Per-grade TMA technical quality control across WHO grades I–IV (n = 72 patients): detected IBA1+ cells per patient "
+     "(left, KW P = 0.860), effective tissue area in mm² (middle, KW P = 0.021), and IBA1+ cell density in cells/mm² (right, KW P = 0.284)."),
     ("FigS8_Bulk_Grade_and_Survival_Validation.png",
-     "Supplementary Figure S8. Bulk grade escalation (TCGA-GBMLGG, IDH/1p19q subtypes, Gravendeel GSE16011) and "
-     "pan-glioma overall/disease-specific survival stratification (TCGA-GBMLGG, n = 664)."),
+     "Supplementary Figure S8. Bulk grade escalation and pan-glioma survival stratification of the C1QB+ TAM signature. "
+     "(A) C1QB+ TAM signature Z-scores across WHO grades II, III, and IV in TCGA-GBMLGG (n = 664; KW P = 1.18e-29). "
+     "(B) C1QB+ TAM signature Z-scores stratified by molecular subtype (IDHmut-codel, IDHmut-non-codel, and IDH-wildtype) in "
+     "TCGA-GBMLGG (KW P = 1.31e-41). "
+     "(C) External bulk validation of C1QB+ TAM signature Z-scores across normal brain and WHO grades I–IV in the Gravendeel cohort "
+     "(GSE16011, n = 284; KW P = 5.07e-11). "
+     "(D) Kaplan–Meier overall survival curves stratified by median C1QB+ TAM signature in TCGA-GBMLGG (n = 332 High vs. 332 Low; "
+     "log-rank P = 5.93e-13, HR = 2.57, 95% CI 1.97–3.36). "
+     "(E) Kaplan–Meier disease-specific survival curves in TCGA-GBMLGG (n = 320 High vs. 323 Low; log-rank P = 1.87e-13, HR = 2.81, "
+     "95% CI 2.11–3.74). "
+     "(F) Multivariable Cox proportional hazards forest plot in TCGA-GBMLGG adjusting for age, WHO grade, IDH/1p19q status, and sex "
+     "(C1QB+ TAM signature per SD HR = 1.20, 95% CI 1.02–1.41, P = 0.031)."),
 ]
 
 # Journal-specific Abstracts & Front Matter
@@ -234,8 +380,8 @@ FULL_DECLARATIONS = [
     ("Code availability: ",
      "All custom Python (3.10) and R (4.5.2) scripts used for single-cell integration, consensus NMF (K = 8), Visium "
      "stratified spatial analysis, centroid-based TMA profiling, leave-C1QB-out neighborhood clustering, random-labelling "
-     "spatial null models, dependent-correlation Delta-r inference, and figure generation are included in the submission "
-     "reproducibility archive and will be deposited in a public GitHub/Zenodo repository upon acceptance."),
+     "spatial null models, dependent-correlation Delta-r inference, and figure generation, together with all processed "
+     "audit tables, are publicly available at GitHub (https://github.com/fangzheng231/glioma-c1qb-spatial-myeloid)."),
     ("Author contributions (CRediT): ",
      "Z.F. and X.Z. conceived and designed the study. Z.F. performed multi-omic integration, single-cell/spatial "
      "transcriptomic analyses, multiplex immunofluorescence spatial modeling, statistical auditing, and drafted the "
@@ -290,6 +436,28 @@ def write_block(doc, lines):
         else:
             add_p(doc, ln)
 
+import re
+
+def add_legend_p(doc, cap, size=10.5, after=8, line_spacing=1.15):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(after); p.paragraph_format.line_spacing = line_spacing
+    # Bold the lead title sentence (up to first ". " before "(A)" or body)
+    m_title = re.match(r'^((?:Supplementary )?Figure S?\d+\.[^.]+?\.)(\s+.*)$', cap)
+    if m_title:
+        title_str, body_str = m_title.group(1), m_title.group(2)
+        rt = p.add_run(title_str)
+        rt.bold = True; rt.font.name = "Times New Roman"; rt.font.size = Pt(size); rt.font.color.rgb = BLACK
+    else:
+        body_str = cap
+    # Bold every panel marker (A)-(M)
+    for tok in re.split(r'(\([A-M]\))', body_str):
+        if not tok:
+            continue
+        r = p.add_run(tok)
+        r.bold = bool(re.fullmatch(r'\([A-M]\)', tok))
+        r.font.name = "Times New Roman"; r.font.size = Pt(size); r.font.color.rgb = BLACK
+    return p
+
 def embed_figure_section(doc, heading, specs, folder):
     doc.add_page_break()
     add_h(doc, heading, size=12, before=4, after=6)
@@ -302,7 +470,7 @@ def embed_figure_section(doc, heading, specs, folder):
         pim.alignment = WD_ALIGN_PARAGRAPH.CENTER
         pim.paragraph_format.space_before = Pt(4); pim.paragraph_format.space_after = Pt(4)
         pim.add_run().add_picture(fp, width=Inches(6.45))
-        add_p(doc, cap, size=10.5, after=8, line_spacing=1.15)
+        add_legend_p(doc, cap, size=10.5, after=8, line_spacing=1.15)
         doc.add_page_break()
         n_ok += 1
     return n_ok
@@ -467,7 +635,7 @@ Key conceptual and methodological advances of broad interest to Nature Communica
 2. Circularity-controlled neighborhood validation and spatial null modeling: Strict leave-C1QB-out, leave-self-out 35-um neighborhood clustering confirms elevated centroid-associated C1QB intensity inside macrophage niches (+22.9%, P = 6.82e-06), while abundance-matched random-labelling null models (200 permutations/core) separate non-random spatial aggregation (median Z = +6.32, P = 2.79e-09) from grade-dependent abundance expansion (standardized Z across grades KW P = 0.563).
 3. Scale-dependent complement versus scavenger coupling to mesenchymal remodeling: Dependent-correlation contrasts across seven cohorts reveal positive complement-over-CD163/SPP1 coupling locally in Visium versus scavenger-dominant coupling across bulk and longitudinal recurrence.
 
-All harmonized datasets are openly accessible via GlioNexus (https://glionexus.me/), and all analysis scripts and audit tables are provided for full reproducibility. All authors approve this submission and declare no competing interests.
+All harmonized datasets are openly accessible via GlioNexus (https://glionexus.me/), and all analysis scripts and processed audit tables are publicly available on GitHub (https://github.com/fangzheng231/glioma-c1qb-spatial-myeloid). All authors approve this submission and declare no competing interests.
 
 Sincerely,
 Xianquan Zhan, Ph.D., M.D. (Corresponding Author)
